@@ -7,6 +7,8 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Material+Symbols+Rounded" rel="stylesheet">
 
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
 
@@ -19,16 +21,18 @@ body{
  justify-content:center;
 }
 
+button{font-family:inherit}
+
 .app{
  width:100%;
+ max-width:550px;
+ height:100dvh;
  background:#efeae2;
  display:flex;
  flex-direction:column;
  overflow:hidden;
  position:relative;
 }
-
-/* HEADER */
 
 .header{
  height:65px;
@@ -52,25 +56,28 @@ body{
  font-size:22px;
 }
 
-.info{flex:1}
-
-.info strong{
- display:block;
- font-size:16px;
-}
-
-.info small{opacity:.8}
+.info{flex:1;min-width:0}
+.info strong{display:block;font-size:16px}
+.info small{opacity:.8;font-size:12px}
 
 .header .material-symbols-rounded{
  font-size:25px;
  cursor:pointer;
 }
 
-/* PINNED BAR */
+.header button{
+ border:0;
+ background:transparent;
+ color:white;
+ padding:3px;
+ display:grid;
+ place-items:center;
+ cursor:pointer;
+}
 
 .pinbar{
  display:none;
- background:#fff;
+ background:white;
  padding:10px 13px;
  font-size:13px;
  border-bottom:1px solid #ddd;
@@ -80,36 +87,10 @@ body{
 }
 
 .pinbar.show{display:flex}
-
-.pinbar:active{background:#f0f2f5}
-
-.pin-icon{
- color:#008f75;
- font-size:22px;
-}
-
+.pin-icon{color:#008f75;font-size:22px}
 .pin-content{flex:1;min-width:0}
-
-.pin-title{
- color:#008f75;
- font-weight:600;
- font-size:12px;
- margin-bottom:3px;
-}
-
-.pin-text{
- color:#303b40;
- white-space:nowrap;
- overflow:hidden;
- text-overflow:ellipsis;
-}
-
-.pin-arrow{
- color:#8696a0;
- font-size:20px;
-}
-
-/* CHAT */
+.pin-title{color:#008f75;font-weight:600;font-size:12px;margin-bottom:3px}
+.pin-text{color:#303b40;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .chat{
  flex:1;
@@ -121,8 +102,6 @@ body{
  background-size:15px 15px;
  scroll-behavior:smooth;
 }
-
-/* MESSAGES */
 
 .message{
  position:relative;
@@ -144,13 +123,9 @@ body{
  background:#d9fdd3;
 }
 
-.message.selected{
- outline:2px solid #008f75;
-}
+.message.selected{outline:2px solid #008f75}
 
-.message.flash{
- animation:flashMessage 1.3s ease;
-}
+.message.flash{animation:flashMessage 1.3s ease}
 
 @keyframes flashMessage{
  0%,100%{box-shadow:0 1px 1px #0001}
@@ -174,10 +149,9 @@ body{
  color:#667781;
  font-size:14px;
  vertical-align:middle;
- margin-left:3px;
 }
 
-.message .reply-preview{
+.reply-preview{
  border-left:3px solid #00a884;
  background:#0000000b;
  padding:6px;
@@ -187,11 +161,7 @@ body{
  color:#667781;
 }
 
-/* AUDIO MESSAGE */
-
-.message:has(.audio-message){
- width:min(440px,85%);
-}
+.message:has(.audio-message){width:min(440px,85%)}
 
 .audio-message{
  display:flex;
@@ -199,7 +169,6 @@ body{
  gap:8px;
  width:100%;
  min-width:0;
- max-width:none;
 }
 
 .audio-message audio{
@@ -209,12 +178,7 @@ body{
  height:42px;
 }
 
-.audio-icon{
- color:#008f75;
- font-size:25px;
-}
-
-/* TYPING */
+.audio-icon{color:#008f75;font-size:25px}
 
 .typing-message{
  display:flex;
@@ -226,7 +190,6 @@ body{
  margin:5px 0 9px;
  background:white;
  border-radius:10px;
- box-shadow:0 1px 1px #0001;
 }
 
 .typing-dot{
@@ -241,35 +204,8 @@ body{
 .typing-dot:nth-child(3){animation-delay:.3s}
 
 @keyframes typingAnimation{
- 0%,60%,100%{
-  transform:translateY(0);
-  opacity:.45;
- }
- 30%{
-  transform:translateY(-5px);
-  opacity:1;
- }
-}
-
-/* STREAMING MESSAGE */
-
-.message.streaming{
- user-select:text;
-}
-
-.message.streaming .streaming-cursor{
- display:inline-block;
- width:2px;
- height:15px;
- margin-left:2px;
- vertical-align:middle;
- background:#008f75;
- animation:cursorBlink .8s infinite;
-}
-
-@keyframes cursorBlink{
- 0%,49%{opacity:1}
- 50%,100%{opacity:0}
+ 0%,60%,100%{transform:translateY(0);opacity:.45}
+ 30%{transform:translateY(-5px);opacity:1}
 }
 
 /* INPUT */
@@ -293,8 +229,19 @@ body{
  align-items:center;
  padding:5px 10px;
  gap:7px;
- transition:border-radius .15s ease;
 }
+
+.emoji-button{
+ border:0;
+ background:transparent;
+ color:#667781;
+ cursor:pointer;
+ display:grid;
+ place-items:center;
+ padding:3px;
+}
+
+.emoji-button .material-symbols-rounded{font-size:25px}
 
 .composer textarea{
  flex:1;
@@ -315,8 +262,6 @@ body{
 }
 
 .composer textarea::placeholder{color:#8696a0}
-.composer textarea::-webkit-scrollbar{width:4px}
-.composer textarea::-webkit-scrollbar-thumb{background:#c7cdd1;border-radius:5px}
 
 .recording-status{
  display:none;
@@ -327,7 +272,6 @@ body{
  color:#d32f2f;
  font-size:14px;
  font-weight:500;
- font-variant-numeric:tabular-nums;
 }
 
 .recording-status.show{display:flex}
@@ -335,18 +279,14 @@ body{
 .recording-dot{
  width:9px;
  height:9px;
- flex-shrink:0;
  border-radius:50%;
  background:#e53935;
- animation:recordDot 1s infinite ease-in-out;
+ animation:recordDot 1s infinite;
 }
 
 @keyframes recordDot{
- 0%,100%{opacity:1;transform:scale(1)}
  50%{opacity:.35;transform:scale(.8)}
 }
-
-/* MIC / SEND BUTTON */
 
 .action-button{
  border:0;
@@ -359,26 +299,13 @@ body{
  display:grid;
  place-items:center;
  cursor:pointer;
- transition:transform .12s,background .15s;
 }
 
 .action-button:active{transform:scale(.94)}
+.action-button .material-symbols-rounded{font-size:23px}
+.action-button.recording{background:#d32f2f}
 
-.action-button .material-symbols-rounded{
- font-size:23px;
-}
-
-.action-button.recording{
- background:#d32f2f;
- animation:recordPulse 1.2s infinite;
-}
-
-@keyframes recordPulse{
- 0%,100%{box-shadow:0 0 0 0 #d32f2f44}
- 50%{box-shadow:0 0 0 7px #d32f2f00}
-}
-
-/* EMOJI PANEL */
+/* EMOJI */
 
 .emoji-panel{
  display:none;
@@ -395,17 +322,8 @@ body{
  z-index:15;
 }
 
-.emoji-panel.show{
- display:block;
- animation:menuOpen .15s ease;
-}
-
-.emoji-title{
- font-size:12px;
- color:#667781;
- font-weight:600;
- margin-bottom:10px;
-}
+.emoji-panel.show{display:block}
+.emoji-title{font-size:12px;color:#667781;font-weight:600;margin-bottom:10px}
 
 .emoji-grid{
  display:grid;
@@ -417,17 +335,10 @@ body{
  border:0;
  background:transparent;
  border-radius:8px;
- min-width:0;
  height:38px;
  font-size:23px;
  cursor:pointer;
- display:grid;
- place-items:center;
- padding:0;
 }
-
-.emoji-item:hover{background:#f0f2f5}
-.emoji-item:active{background:#e3e8eb;transform:scale(.93)}
 
 /* CONTEXT MENU */
 
@@ -435,22 +346,15 @@ body{
  display:none;
  position:fixed;
  z-index:20;
- background:#fff;
+ background:white;
  width:215px;
- padding:0;
  border:1px solid #b8c1c6;
  border-radius:12px;
  box-shadow:0 5px 25px #0003;
  overflow:hidden;
- animation:menuOpen .13s ease;
 }
 
 .context.show{display:block}
-
-@keyframes menuOpen{
- from{opacity:0;transform:scale(.95)}
- to{opacity:1;transform:scale(1)}
-}
 
 .context button{
  display:flex;
@@ -458,43 +362,21 @@ body{
  width:100%;
  min-height:44px;
  border:0;
- border-radius:0;
  background:white;
  padding:10px 13px;
  gap:13px;
- font-family:inherit;
  font-size:14px;
  text-align:left;
  cursor:pointer;
  color:#303b40;
- transition:background .12s ease;
- -webkit-tap-highlight-color:transparent;
 }
 
 .context button:hover{background:#f0f2f5}
-.context button:active{background:#e4e9ec}
-
-.context button:focus-visible{
- outline:2px solid #008f75;
- outline-offset:-2px;
-}
-
-.context .material-symbols-rounded{
- font-size:20px;
- flex-shrink:0;
-}
-
+.context .material-symbols-rounded{font-size:20px}
 .context button.danger{color:#d32f2f}
-.context button.danger .material-symbols-rounded{color:#d32f2f}
 
-.context .separator{
- display:block;
- width:100%;
+.separator{
  height:1px;
- min-height:1px;
- margin:0;
- padding:0;
- border:0;
  background:#dfe4e7;
 }
 
@@ -543,11 +425,238 @@ body{
  cursor:pointer;
 }
 
-.cancel{
- background:#eee!important;
- color:#333!important;
+.cancel{background:#eee!important;color:#333!important}
+
+/* CALL SYSTEM */
+
+.call-screen{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:#102b29;
+ color:white;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ text-align:center;
 }
 
+.call-screen.show{display:flex}
+
+.call-avatar{
+ width:105px;
+ height:105px;
+ border-radius:50%;
+ background:#d9eee8;
+ color:#075e54;
+ display:grid;
+ place-items:center;
+ font-size:55px;
+ margin-bottom:20px;
+}
+
+.call-name{
+ font-size:24px;
+ font-weight:600;
+ margin-bottom:8px;
+}
+
+.call-status{
+ color:#c6d9d5;
+ font-size:14px;
+ margin-bottom:15px;
+}
+
+.call-timer{
+ font-size:14px;
+ color:#d1e7e1;
+ font-variant-numeric:tabular-nums;
+ margin-bottom:25px;
+}
+
+.call-actions{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:22px;
+ margin-top:25px;
+}
+
+.call-control{
+ width:58px;
+ height:58px;
+ border:0;
+ border-radius:50%;
+ background:#34534e;
+ color:white;
+ display:grid;
+ place-items:center;
+ cursor:pointer;
+}
+
+.call-control .material-symbols-rounded{font-size:27px}
+
+.call-control.active{background:#e5a000;color:#222}
+.call-control.end{background:#e53935}
+.call-control.accept{background:#00a884}
+
+.call-control:disabled{opacity:.4;cursor:not-allowed}
+
+/* VIDEO */
+
+.video-area{
+ display:none;
+ position:absolute;
+ inset:0;
+ background:#101b19;
+}
+
+.video-area.show{display:block}
+
+#remoteVideo{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ background:#101b19;
+}
+
+#localVideo{
+ position:absolute;
+ width:115px;
+ height:160px;
+ right:15px;
+ top:25px;
+ border-radius:12px;
+ object-fit:cover;
+ background:#263b37;
+ border:2px solid #ffffff88;
+ z-index:2;
+}
+
+.video-overlay{
+ position:absolute;
+ inset:0;
+ z-index:3;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-end;
+ padding-bottom:40px;
+ pointer-events:none;
+ background:linear-gradient(transparent 55%,#0009);
+}
+
+.video-overlay .call-actions{pointer-events:auto}
+
+.video-overlay .call-name,
+.video-overlay .call-status,
+.video-overlay .call-timer{
+ text-shadow:0 1px 5px #000;
+}
+
+.call-screen.video-mode{
+ justify-content:flex-end;
+ padding:0;
+}
+
+.call-screen.video-mode .call-avatar{display:none}
+.call-screen.video-mode .video-area{display:block}
+
+.video-mode .video-overlay{
+ position:absolute;
+}
+
+.video-mode .call-name{font-size:19px}
+
+.peer-info{
+ width:100%;
+ max-width:350px;
+ background:#ffffff12;
+ padding:14px;
+ border-radius:12px;
+ margin:12px 0;
+ overflow-wrap:anywhere;
+}
+
+.peer-id{
+ font-size:12px;
+ color:#d0e7e0;
+ margin-top:8px;
+ overflow-wrap:anywhere;
+}
+
+.peer-input{
+ width:100%;
+ border:1px solid #ffffff40;
+ border-radius:9px;
+ padding:13px;
+ margin-top:10px;
+ background:#fff;
+ color:#222;
+ font-size:15px;
+ outline:none;
+}
+
+.call-type-buttons{
+ display:flex;
+ gap:12px;
+ width:100%;
+ max-width:350px;
+ margin-top:12px;
+}
+
+.call-type-buttons button{
+ flex:1;
+ border:0;
+ border-radius:9px;
+ padding:13px 8px;
+ color:white;
+ background:#008f75;
+ cursor:pointer;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+}
+
+.call-type-buttons button.video{background:#0874a5}
+
+.incoming-actions{
+ display:flex;
+ gap:35px;
+ margin-top:25px;
+}
+
+.incoming-actions button{
+ border:0;
+ border-radius:50%;
+ width:65px;
+ height:65px;
+ color:white;
+ cursor:pointer;
+ display:grid;
+ place-items:center;
+}
+
+.incoming-actions .accept{background:#00a884}
+.incoming-actions .reject{background:#e53935}
+
+.call-error{
+ color:#ffaaaa;
+ font-size:12px;
+ margin-top:12px;
+ max-width:320px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:400px){
+ #localVideo{width:95px;height:135px}
+ .call-control{width:52px;height:52px}
+ .call-actions{gap:14px}
+}
 </style>
 </head>
 
@@ -560,37 +669,38 @@ body{
  <div class="avatar">👤</div>
 
  <div class="info">
-  <strong>ChatGPT</strong>
-  <small id="onlineStatus">Online</small>
+  <strong>Ahmed</strong>
+  <small id="onlineStatus">Connecting...</small>
  </div>
 
- <span class="material-symbols-rounded">videocam</span>
- <span class="material-symbols-rounded">call</span>
- <span class="material-symbols-rounded">more_vert</span>
+ <button type="button" onclick="openCallSetup('video')" title="Video call">
+  <span class="material-symbols-rounded">videocam</span>
+ </button>
+
+ <button type="button" onclick="openCallSetup('audio')" title="Voice call">
+  <span class="material-symbols-rounded">call</span>
+ </button>
+
+ <button type="button" onclick="openCallSetup('setup')" title="Call settings">
+  <span class="material-symbols-rounded">more_vert</span>
+ </button>
 
 </header>
 
 <div class="pinbar" id="pinbar">
-
  <span class="material-symbols-rounded pin-icon">push_pin</span>
-
  <div class="pin-content">
   <div class="pin-title">Pinned message</div>
   <div class="pin-text" id="pinText"></div>
  </div>
-
- <span class="material-symbols-rounded pin-arrow">keyboard_arrow_down</span>
-
+ <span class="material-symbols-rounded">keyboard_arrow_down</span>
 </div>
 
 <main class="chat" id="chat"></main>
 
 <div class="emoji-panel" id="emojiPanel">
-
  <div class="emoji-title">EMOJIS</div>
-
  <div class="emoji-grid" id="emojiGrid"></div>
-
 </div>
 
 <footer class="inputbar">
@@ -601,14 +711,9 @@ body{
    <span class="material-symbols-rounded">sentiment_satisfied</span>
   </button>
 
-  <textarea
-   id="messageInput"
-   placeholder="Type a message..."
-   rows="1"
-   autocomplete="off"
-  ></textarea>
+  <textarea id="messageInput" placeholder="Type a message..." rows="1"></textarea>
 
-  <div class="recording-status" id="recordingStatus" aria-live="off">
+  <div class="recording-status" id="recordingStatus">
    <span class="recording-dot"></span>
    <span id="recordingTimer">0:00</span>
   </div>
@@ -620,7 +725,6 @@ body{
  </button>
 
 </footer>
-
 </div>
 
 <!-- CONTEXT MENU -->
@@ -641,31 +745,31 @@ body{
 
  <button onclick="editMessage()">
   <span class="material-symbols-rounded">edit</span>
-  <span>Edit</span>
+  Edit
  </button>
 
  <button onclick="copyMessage()">
   <span class="material-symbols-rounded">content_copy</span>
-  <span>Copy</span>
+  Copy
  </button>
 
  <button onclick="cutMessage()">
   <span class="material-symbols-rounded">content_cut</span>
-  <span>Cut</span>
+  Cut
  </button>
 
  <div class="separator"></div>
 
- <button onclick="deleteMessage()" class="danger">
+ <button class="danger" onclick="deleteMessage()">
   <span class="material-symbols-rounded">delete</span>
-  <span>Delete</span>
+  Delete
  </button>
 
  <div class="separator"></div>
 
  <button onclick="replyMessage()">
   <span class="material-symbols-rounded">reply</span>
-  <span>Reply</span>
+  Reply
  </button>
 
 </div>
@@ -673,16 +777,123 @@ body{
 <!-- EDIT MODAL -->
 
 <div class="modal" id="modal">
+ <div class="dialog">
+  <h3 id="modalTitle">Edit message</h3>
+  <textarea id="modalText"></textarea>
+  <button onclick="confirmModal()">Save</button>
+  <button class="cancel" onclick="closeModal()">Cancel</button>
+ </div>
+</div>
 
+<!-- CALL SETUP -->
+
+<div class="modal" id="callSetup">
  <div class="dialog">
 
-  <h3 id="modalTitle">Edit message</h3>
+  <h3>WhatsApp Calls</h3>
 
-  <textarea id="modalText"></textarea>
+  <div style="font-size:13px;color:#667781">
+   Share your ID with the other person, then enter their ID to call.
+  </div>
 
-  <button onclick="confirmModal()">Save</button>
+  <div class="peer-info" style="color:white;background:#075e54">
+   <strong>Your Peer ID</strong>
+   <div class="peer-id" id="myPeerId">Connecting...</div>
+   <button onclick="copyMyId()" style="background:white;color:#075e54;width:100%">
+    Copy my ID
+   </button>
+  </div>
 
-  <button class="cancel" onclick="closeModal()">Cancel</button>
+  <input
+   class="peer-input"
+   id="remotePeerId"
+   placeholder="Enter other person's Peer ID"
+   autocomplete="off"
+  >
+
+  <div class="call-type-buttons">
+   <button onclick="startCall('audio')">
+    <span class="material-symbols-rounded">call</span>
+    Audio
+   </button>
+
+   <button class="video" onclick="startCall('video')">
+    <span class="material-symbols-rounded">videocam</span>
+    Video
+   </button>
+  </div>
+
+  <button class="cancel" onclick="closeSetup()" style="width:100%">
+   Close
+  </button>
+
+  <div class="call-error" id="setupError"></div>
+
+ </div>
+</div>
+
+<!-- INCOMING CALL -->
+
+<div class="call-screen" id="incomingScreen">
+
+ <div class="call-avatar">👤</div>
+
+ <div class="call-name" id="incomingName">Incoming call</div>
+
+ <div class="call-status" id="incomingType">Voice call</div>
+
+ <div class="incoming-actions">
+
+  <button class="accept" onclick="acceptCall()">
+   <span class="material-symbols-rounded">call</span>
+  </button>
+
+  <button class="reject" onclick="rejectCall()">
+   <span class="material-symbols-rounded">call_end</span>
+  </button>
+
+ </div>
+
+</div>
+
+<!-- ACTIVE CALL -->
+
+<div class="call-screen" id="activeCall">
+
+ <div class="video-area" id="videoArea">
+  <video id="remoteVideo" autoplay playsinline></video>
+  <video id="localVideo" autoplay muted playsinline></video>
+ </div>
+
+ <div class="call-avatar" id="activeAvatar">👤</div>
+
+ <div class="video-overlay">
+
+  <div class="call-name" id="activeName">Ahmed</div>
+
+  <div class="call-status" id="activeStatus">Connecting...</div>
+
+  <div class="call-timer" id="callTimer">00:00</div>
+
+  <div class="call-actions">
+
+   <button class="call-control" id="muteButton" onclick="toggleMute()" title="Mute">
+    <span class="material-symbols-rounded" id="muteIcon">mic</span>
+   </button>
+
+   <button class="call-control" id="cameraButton" onclick="toggleCamera()" title="Camera">
+    <span class="material-symbols-rounded" id="cameraIcon">videocam</span>
+   </button>
+
+   <button class="call-control" onclick="toggleSpeaker()" title="Speaker">
+    <span class="material-symbols-rounded">volume_up</span>
+   </button>
+
+   <button class="call-control end" onclick="endCall()" title="End call">
+    <span class="material-symbols-rounded">call_end</span>
+   </button>
+
+  </div>
 
  </div>
 
@@ -690,14 +901,9 @@ body{
 
 <script>
 
-/* GROQ CONFIGURATION */
-
-/* ضع مفتاح Groq الجديد هنا على جهازك فقط */
-
-const GROQ_API_KEY = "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";
-const GROQ_MODEL = "openai/gpt-oss-120b";
-
-/* ELEMENTS */
+/* =====================================
+   CHAT ELEMENTS
+===================================== */
 
 const chat=document.getElementById("chat");
 const context=document.getElementById("context");
@@ -714,7 +920,9 @@ const actionIcon=document.getElementById("actionIcon");
 const recordingStatus=document.getElementById("recordingStatus");
 const recordingTimer=document.getElementById("recordingTimer");
 
-/* STORAGE */
+/* =====================================
+   STORAGE
+===================================== */
 
 const STORAGE_KEY="wa_messages";
 
@@ -727,30 +935,11 @@ try{
  messages=[];
 }
 
-/* STATE */
-
 let selected=null;
 let action=null;
 let replyTo=null;
 let pressTimer=null;
 let longPressed=false;
-
-/* AUDIO RECORDING STATE */
-
-let mediaRecorder=null;
-let audioStream=null;
-let audioChunks=[];
-let isRecording=false;
-let recordingStartedAt=0;
-let recordingInterval=null;
-
-/* AUTO REPLY */
-
-let autoReplyQueue=[];
-let typingActive=false;
-let typingElement=null;
-
-/* SAVE */
 
 function save(){
  try{
@@ -761,19 +950,17 @@ function save(){
  render();
 }
 
-/* FIND MESSAGE */
-
 function findMessage(id){
  return messages.find(m=>m.id===id);
 }
-
-/* MESSAGE LABEL */
 
 function getMessageLabel(m){
  return m.type==="audio"?"🎤 Voice message":m.text;
 }
 
-/* RENDER */
+/* =====================================
+   RENDER MESSAGES
+===================================== */
 
 function render(){
 
@@ -807,9 +994,7 @@ function render(){
    player.preload="metadata";
    player.src=m.audio;
 
-   audioBox.appendChild(icon);
-   audioBox.appendChild(player);
-
+   audioBox.append(icon,player);
    div.appendChild(audioBox);
 
   }else{
@@ -849,28 +1034,23 @@ function render(){
    longPressed=false;
 
    const touch=e.touches[0];
-   const x=touch.clientX;
-   const y=touch.clientY;
 
    clearTimeout(pressTimer);
 
    pressTimer=setTimeout(()=>{
     longPressed=true;
-    selectMessage(m.id,x,y);
+    selectMessage(m.id,touch.clientX,touch.clientY);
    },500);
 
   },{passive:true});
 
   ["touchend","touchmove","touchcancel"].forEach(ev=>{
-   div.addEventListener(ev,()=>{
-    clearTimeout(pressTimer);
-   });
+   div.addEventListener(ev,()=>clearTimeout(pressTimer));
   });
 
   div.addEventListener("click",()=>{
    if(longPressed){
     longPressed=false;
-    return;
    }
   });
 
@@ -879,22 +1059,16 @@ function render(){
  });
 
  renderPinned();
-
 }
-
-/* PINNED BAR */
 
 function renderPinned(){
 
  const pinned=messages.find(m=>m.pinned);
 
  pinbar.classList.toggle("show",!!pinned);
-
  pinText.textContent=pinned?getMessageLabel(pinned):"";
 
 }
-
-/* GO TO PINNED */
 
 pinbar.addEventListener("click",()=>{
 
@@ -906,22 +1080,19 @@ pinbar.addEventListener("click",()=>{
 
  closeContext();
 
- element.scrollIntoView({
-  behavior:"smooth",
-  block:"center"
- });
+ element.scrollIntoView({behavior:"smooth",block:"center"});
 
  element.classList.remove("flash");
  void element.offsetWidth;
  element.classList.add("flash");
 
- setTimeout(()=>{
-  element.classList.remove("flash");
- },1400);
+ setTimeout(()=>element.classList.remove("flash"),1400);
 
 });
 
-/* SELECT MESSAGE */
+/* =====================================
+   CONTEXT MENU
+===================================== */
 
 function selectMessage(id,x,y){
 
@@ -935,36 +1106,21 @@ function selectMessage(id,x,y){
  const element=chat.querySelector('[data-id="'+id+'"]');
  if(element)element.classList.add("selected");
 
- updateMenuLabels();
-
- context.classList.add("show");
-
- const width=215;
- const height=context.getBoundingClientRect().height;
-
- let left=Math.max(8,Math.min(x,innerWidth-width-8));
- let top=Math.max(8,Math.min(y,innerHeight-height-8));
-
- context.style.left=left+"px";
- context.style.top=top+"px";
-
-}
-
-/* MENU LABELS */
-
-function updateMenuLabels(){
-
- if(!selected)return;
-
  document.getElementById("starLabel").textContent=
   selected.star?"Unstar":"Star";
 
  document.getElementById("pinLabel").textContent=
   selected.pinned?"Unpin":"Pin";
 
-}
+ context.classList.add("show");
 
-/* CLOSE MENU */
+ const width=215;
+ const height=context.getBoundingClientRect().height;
+
+ context.style.left=Math.max(8,Math.min(x,innerWidth-width-8))+"px";
+ context.style.top=Math.max(8,Math.min(y,innerHeight-height-8))+"px";
+
+}
 
 function closeContext(){
 
@@ -975,8 +1131,6 @@ function closeContext(){
  });
 
 }
-
-/* STAR */
 
 function starMessage(){
 
@@ -989,17 +1143,13 @@ function starMessage(){
 
 }
 
-/* PIN */
-
 function pinMessage(){
 
  if(!selected)return;
 
  const wasPinned=!!selected.pinned;
 
- messages.forEach(m=>{
-  m.pinned=false;
- });
+ messages.forEach(m=>m.pinned=false);
 
  selected.pinned=!wasPinned;
 
@@ -1007,8 +1157,6 @@ function pinMessage(){
  closeContext();
 
 }
-
-/* COPY */
 
 async function copyText(text){
 
@@ -1053,20 +1201,12 @@ async function copyMessage(){
 
 }
 
-/* CUT */
-
 async function cutMessage(){
 
  if(!selected)return;
 
- if(!selected.me){
-  alert("You cannot cut another person's message.");
-  closeContext();
-  return;
- }
-
- if(selected.type==="audio"){
-  alert("Cut is not available for audio messages.");
+ if(!selected.me||selected.type==="audio"){
+  alert("This message cannot be cut.");
   closeContext();
   return;
  }
@@ -1089,8 +1229,6 @@ async function cutMessage(){
 
 }
 
-/* DELETE */
-
 function deleteMessage(){
 
  if(!selected)return;
@@ -1106,20 +1244,12 @@ function deleteMessage(){
 
 }
 
-/* EDIT */
-
 function editMessage(){
 
  if(!selected)return;
 
- if(!selected.me){
-  alert("You cannot edit another person's message.");
-  closeContext();
-  return;
- }
-
- if(selected.type==="audio"){
-  alert("Audio messages cannot be edited.");
+ if(!selected.me||selected.type==="audio"){
+  alert("This message cannot be edited.");
   closeContext();
   return;
  }
@@ -1128,8 +1258,6 @@ function editMessage(){
  closeContext();
 
 }
-
-/* REPLY */
 
 function replyMessage(){
 
@@ -1144,7 +1272,9 @@ function replyMessage(){
 
 }
 
-/* CREATE MESSAGE */
+/* =====================================
+   TEXT MESSAGES
+===================================== */
 
 function createMessage(text,me=true,reply=null){
 
@@ -1163,8 +1293,6 @@ function createMessage(text,me=true,reply=null){
  };
 
 }
-
-/* CREATE AUDIO MESSAGE */
 
 function createAudioMessage(dataURL){
 
@@ -1186,220 +1314,6 @@ function createAudioMessage(dataURL){
 
 }
 
-/* SEND TEXT */
-
-/* GROQ STREAMING AI */
-
-async function processAIReply(userMessage){
-
- const typing=showTyping();
-
- let streamingMessage=null;
- let streamingContent=null;
- let streamingCursor=null;
- let fullReply="";
-
- try{
-
-  if(!GROQ_API_KEY || GROQ_API_KEY==="PUT_YOUR_NEW_GROQ_API_KEY_HERE"){
-   throw new Error("Please add your Groq API key in the GROQ_API_KEY variable.");
-  }
-
-  const history=messages
-   .filter(m=>m.type!=="audio")
-   .slice(-15)
-   .map(m=>({
-    role:m.me?"user":"assistant",
-    content:m.text
-   }));
-
-  const response=await fetch(
-   "https://api.groq.com/openai/v1/chat/completions",
-   {
-    method:"POST",
-    headers:{
-     "Content-Type":"application/json",
-     "Authorization":`Bearer ${GROQ_API_KEY}`
-    },
-    body:JSON.stringify({
-     model:GROQ_MODEL,
-     messages:[
-      {
-       role:"system",
-       content:"You are ChatGPT inside a WhatsApp-style chat. Reply naturally and helpfully. Respond in the same language as the user."
-      },
-      ...history
-     ],
-     temperature:0.7,
-     max_completion_tokens:2048,
-     stream:true
-    })
-   }
-  );
-
-  if(!response.ok){
-
-   let errorData={};
-
-   try{
-    errorData=await response.json();
-   }catch(e){}
-
-   throw new Error(
-    errorData.error?.message||`Groq API error: ${response.status}`
-   );
-
-  }
-
-  if(!response.body){
-   throw new Error("Streaming is not supported by this browser.");
-  }
-
-  typing.remove();
-
-  const reader=response.body.getReader();
-  const decoder=new TextDecoder();
-
-  let buffer="";
-
-  /* CREATE THE LIVE MESSAGE BUBBLE */
-
-  function createStreamingBubble(){
-
-   streamingMessage=document.createElement("div");
-   streamingMessage.className="message streaming";
-
-   streamingContent=document.createElement("span");
-
-   streamingCursor=document.createElement("span");
-   streamingCursor.className="streaming-cursor";
-
-   const time=document.createElement("div");
-   time.className="time";
-   time.textContent=new Date().toLocaleTimeString("en-US",{
-    hour:"2-digit",
-    minute:"2-digit"
-   });
-
-   streamingMessage.appendChild(streamingContent);
-   streamingMessage.appendChild(streamingCursor);
-   streamingMessage.appendChild(time);
-
-   chat.appendChild(streamingMessage);
-   chat.scrollTop=chat.scrollHeight;
-
-  }
-
-  /* PROCESS ONE SSE DATA EVENT */
-
-  function processStreamLine(line){
-
-   if(!line.startsWith("data:"))return;
-
-   const rawData=line.slice(5).trim();
-
-   if(!rawData || rawData==="[DONE]")return;
-
-   let chunk;
-
-   try{
-    chunk=JSON.parse(rawData);
-   }catch(e){
-    return;
-   }
-
-   const delta=chunk.choices?.[0]?.delta;
-
-   if(!delta)return;
-
-   const content=delta.content;
-
-   if(typeof content==="string" && content.length>0){
-
-    if(!streamingMessage){
-     createStreamingBubble();
-    }
-
-    fullReply+=content;
-
-    streamingContent.textContent=fullReply;
-
-    chat.scrollTop=chat.scrollHeight;
-
-   }
-
-  }
-
-  /* READ STREAM UNTIL FINISHED */
-
-  while(true){
-
-   const {value,done}=await reader.read();
-
-   if(done)break;
-
-   buffer+=decoder.decode(value,{stream:true});
-
-   const lines=buffer.split("\n");
-
-   buffer=lines.pop()||"";
-
-   for(const line of lines){
-    processStreamLine(line);
-   }
-
-  }
-
-  /* PROCESS REMAINING BUFFER */
-
-  buffer+=decoder.decode();
-
-  if(buffer.trim()){
-   processStreamLine(buffer);
-  }
-
-  if(!fullReply.trim()){
-   throw new Error("The model returned an empty response.");
-  }
-
-  /* REMOVE THE LIVE CURSOR */
-
-  if(streamingCursor){
-   streamingCursor.remove();
-  }
-
-  /* SAVE THE COMPLETED MESSAGE */
-
-  messages.push(createMessage(fullReply,false));
-
-  save();
-
-  chat.scrollTop=chat.scrollHeight;
-
- }catch(error){
-
-  console.error("Groq streaming error:",error);
-
-  if(streamingMessage){
-   streamingMessage.remove();
-  }
-
-  messages.push(
-   createMessage("Groq Error: "+error.message,false)
-  );
-
-  save();
-
- }finally{
-
-  typing.remove();
-
- }
-
-}
-
-/* SEND MESSAGE */
-
 function sendMessage(){
 
  const text=input.value.replace(/^\s+|\s+$/g,"");
@@ -1420,22 +1334,29 @@ function sendMessage(){
 
  chat.scrollTop=chat.scrollHeight;
 
- processAIReply(text);
+ autoReplyQueue.push("Ok 👍");
+ processAutoReplies();
 
 }
 
-/* TYPING ANIMATION */
+/* =====================================
+   AUTO REPLY
+===================================== */
+
+let autoReplyQueue=[];
+let typingActive=false;
+let typingElement=null;
 
 function showTyping(){
 
  const typing=document.createElement("div");
  typing.className="typing-message";
 
- typing.innerHTML=`
-  <span class="typing-dot"></span>
-  <span class="typing-dot"></span>
-  <span class="typing-dot"></span>
- `;
+ for(let i=0;i<3;i++){
+  const dot=document.createElement("span");
+  dot.className="typing-dot";
+  typing.appendChild(dot);
+ }
 
  chat.appendChild(typing);
  chat.scrollTop=chat.scrollHeight;
@@ -1444,12 +1365,9 @@ function showTyping(){
 
 }
 
-/* AUTO REPLY */
-
 function processAutoReplies(){
 
- if(typingActive)return;
- if(autoReplyQueue.length===0)return;
+ if(typingActive||!autoReplyQueue.length)return;
 
  typingActive=true;
  typingElement=showTyping();
@@ -1476,36 +1394,16 @@ function processAutoReplies(){
 
 }
 
-/* UPDATE MIC / SEND */
+/* =====================================
+   AUDIO RECORDING
+===================================== */
 
-function updateActionButton(){
-
- if(isRecording){
-  actionIcon.textContent="stop";
-  actionButton.classList.add("recording");
-  actionButton.title="Stop recording";
-  input.style.display="none";
-  recordingStatus.classList.add("show");
-  return;
- }
-
- actionButton.classList.remove("recording");
- input.style.display="block";
- recordingStatus.classList.remove("show");
-
- if(input.value.trim().length>0){
-  actionIcon.textContent="send";
-  actionButton.title="Send message";
- }else{
-  actionIcon.textContent="mic";
-  actionButton.title="Record voice message";
- }
-
-}
-
-/* REAL AUDIO RECORDING */
-
-/* CHOOSE A SUPPORTED AUDIO FORMAT */
+let mediaRecorder=null;
+let audioStream=null;
+let audioChunks=[];
+let isRecording=false;
+let recordingStartedAt=0;
+let recordingInterval=null;
 
 function getAudioMimeType(){
 
@@ -1517,41 +1415,35 @@ function getAudioMimeType(){
  ];
 
  for(const format of formats){
-
-  if(MediaRecorder.isTypeSupported(format)){
-   return format;
-  }
-
+  if(MediaRecorder.isTypeSupported(format))return format;
  }
 
  return "";
 
 }
 
-/* RECORDING TIMER */
+function formatRecordingTime(ms){
 
-function formatRecordingTime(milliseconds){
+ const seconds=Math.floor(ms/1000);
 
- const totalSeconds=Math.floor(milliseconds/1000);
- const minutes=Math.floor(totalSeconds/60);
- const seconds=totalSeconds%60;
-
- return String(minutes)+":"+String(seconds).padStart(2,"0");
+ return Math.floor(seconds/60)+":"+
+  String(seconds%60).padStart(2,"0");
 
 }
 
 function updateRecordingTimer(){
 
- if(!recordingStartedAt)return;
-
- recordingTimer.textContent=
-  formatRecordingTime(Date.now()-recordingStartedAt);
+ if(recordingStartedAt){
+  recordingTimer.textContent=
+   formatRecordingTime(Date.now()-recordingStartedAt);
+ }
 
 }
 
 function startRecordingTimer(){
 
  recordingStartedAt=Date.now();
+
  recordingTimer.textContent="0:00";
 
  clearInterval(recordingInterval);
@@ -1563,31 +1455,22 @@ function startRecordingTimer(){
 function stopRecordingTimer(){
 
  clearInterval(recordingInterval);
+
  recordingInterval=null;
  recordingStartedAt=0;
 
 }
 
-/* START RECORDING */
-
 async function startRecording(){
 
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
-
-  alert("Audio recording is not supported by this browser.");
+  alert("Audio recording is not supported.");
   return;
-
  }
 
  try{
 
-  audioStream=await navigator.mediaDevices.getUserMedia({
-   audio:{
-    echoCancellation:true,
-    noiseSuppression:true,
-    autoGainControl:true
-   }
-  });
+  audioStream=await navigator.mediaDevices.getUserMedia({audio:true});
 
   const mimeType=getAudioMimeType();
 
@@ -1598,11 +1481,7 @@ async function startRecording(){
   audioChunks=[];
 
   mediaRecorder.ondataavailable=e=>{
-
-   if(e.data&&e.data.size>0){
-    audioChunks.push(e.data);
-   }
-
+   if(e.data.size>0)audioChunks.push(e.data);
   };
 
   mediaRecorder.onstop=async()=>{
@@ -1611,15 +1490,8 @@ async function startRecording(){
     type:mediaRecorder.mimeType||"audio/webm"
    });
 
-   if(audioStream){
-
-    audioStream.getTracks().forEach(track=>{
-     track.stop();
-    });
-
-    audioStream=null;
-
-   }
+   audioStream?.getTracks().forEach(t=>t.stop());
+   audioStream=null;
 
    try{
 
@@ -1635,65 +1507,45 @@ async function startRecording(){
     });
 
     if(blob.size>0){
-
      messages.push(createAudioMessage(dataURL));
-
      save();
-
      chat.scrollTop=chat.scrollHeight;
-
     }
 
-   }catch(error){
-
-    alert("Could not save the audio recording.");
-
+   }catch(e){
+    alert("Could not save recording.");
    }
 
    audioChunks=[];
    mediaRecorder=null;
-
    isRecording=false;
+
    stopRecordingTimer();
-
    updateActionButton();
-
-  };
-
-  mediaRecorder.onerror=()=>{
-
-   stopRecording();
-
-   alert("An error occurred during audio recording.");
 
   };
 
   mediaRecorder.start();
 
   isRecording=true;
+
   startRecordingTimer();
   updateActionButton();
 
- }catch(error){
+ }catch(e){
+
+  audioStream?.getTracks().forEach(t=>t.stop());
+  audioStream=null;
 
   isRecording=false;
-  stopRecordingTimer();
 
   updateActionButton();
 
-  if(error.name==="NotAllowedError"){
-   alert("Microphone permission was denied. Please allow microphone access.");
-  }else if(error.name==="NotFoundError"){
-   alert("No microphone was found.");
-  }else{
-   alert("Could not start microphone recording.");
-  }
+  alert("Could not access microphone. Check browser permission.");
 
  }
 
 }
-
-/* STOP RECORDING */
 
 function stopRecording(){
 
@@ -1707,16 +1559,38 @@ function stopRecording(){
 
 }
 
-/* ACTION BUTTON */
+/* =====================================
+   INPUT BUTTON
+===================================== */
+
+function updateActionButton(){
+
+ if(isRecording){
+
+  actionIcon.textContent="stop";
+  actionButton.classList.add("recording");
+
+  input.style.display="none";
+  recordingStatus.classList.add("show");
+
+  return;
+
+ }
+
+ actionButton.classList.remove("recording");
+
+ input.style.display="block";
+ recordingStatus.classList.remove("show");
+
+ actionIcon.textContent=input.value.trim()?"send":"mic";
+
+}
 
 actionButton.addEventListener("click",()=>{
 
  if(isRecording){
   stopRecording();
-  return;
- }
-
- if(input.value.trim()){
+ }else if(input.value.trim()){
   sendMessage();
  }else{
   startRecording();
@@ -1724,12 +1598,9 @@ actionButton.addEventListener("click",()=>{
 
 });
 
-/* MULTILINE INPUT + AUTO HEIGHT */
-
 function autoResizeInput(){
 
  input.style.height="36px";
-
  input.style.height=Math.min(input.scrollHeight,120)+"px";
 
  input.style.overflowY=
@@ -1738,40 +1609,35 @@ function autoResizeInput(){
 }
 
 input.addEventListener("input",()=>{
-
  autoResizeInput();
  updateActionButton();
-
 });
-
-/* ENTER CREATES NEW LINE. CTRL+ENTER SENDS. */
 
 input.addEventListener("keydown",e=>{
 
  if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){
-
   e.preventDefault();
   sendMessage();
-
  }
 
 });
 
-/* EMOJIS */
+/* =====================================
+   EMOJIS
+===================================== */
 
 const emojis=[
- "😀","😃","😄","😁","😆","😅","😂",
- "🤣","😊","😇","🙂","🙃","😉","😍",
- "🥰","😘","😗","😙","😚","😋","😛",
- "😜","🤪","😎","🤩","🥳","😭","😢",
- "😡","🤔","🤗","🤭","🤫","😴","🥱",
- "❤️","🧡","💛","💚","💙","💜","🖤",
- "🤍","💔","❣️","💕","💞","💓","💗",
- "👍","👎","👏","🙌","🤝","🙏","💪",
- "👋","✋","👌","✌️","🤞","🤟","🤘",
- "🔥","✨","⭐","🌟","💯","🎉","🎊",
- "🌹","🌷","🌸","🌺","🌻","🍀","🌈",
- "☀️","🌙","⚡","☁️","☔","❄️","🌊"
+ "😀","😃","😄","😁","😆","😅","😂","🤣",
+ "😊","😇","🙂","🙃","😉","😍","🥰","😘",
+ "😗","😙","😚","😋","😛","😜","🤪","😎",
+ "🤩","🥳","😭","😢","😡","🤔","🤗","🤭",
+ "🤫","😴","🥱","❤️","🧡","💛","💚","💙",
+ "💜","🖤","🤍","💔","💕","💞","💓","💗",
+ "👍","👎","👏","🙌","🤝","🙏","💪","👋",
+ "✋","👌","✌️","🤞","🤟","🤘","🔥","✨",
+ "⭐","🌟","💯","🎉","🎊","🌹","🌷","🌸",
+ "🌺","🌻","🍀","🌈","☀️","🌙","⚡","☁️",
+ "☔","❄️","🌊"
 ];
 
 emojis.forEach(emoji=>{
@@ -1782,25 +1648,19 @@ emojis.forEach(emoji=>{
  button.type="button";
  button.textContent=emoji;
 
- button.addEventListener("click",()=>{
-  insertEmoji(emoji);
- });
+ button.onclick=()=>insertEmoji(emoji);
 
  emojiGrid.appendChild(button);
 
 });
-
-/* INSERT EMOJI */
 
 function insertEmoji(emoji){
 
  const start=input.selectionStart;
  const end=input.selectionEnd;
 
- const before=input.value.slice(0,start);
- const after=input.value.slice(end);
-
- input.value=before+emoji+after;
+ input.value=
+  input.value.slice(0,start)+emoji+input.value.slice(end);
 
  const position=start+emoji.length;
 
@@ -1812,34 +1672,25 @@ function insertEmoji(emoji){
 
 }
 
-/* EMOJI PANEL */
-
 emojiButton.addEventListener("click",()=>{
-
  emojiPanel.classList.toggle("show");
-
 });
 
 function closeEmoji(){
-
  emojiPanel.classList.remove("show");
-
 }
 
 document.addEventListener("click",e=>{
 
- if(
-  !emojiPanel.contains(e.target)&&
-  !emojiButton.contains(e.target)
- ){
-
+ if(!emojiPanel.contains(e.target)&&!emojiButton.contains(e.target)){
   closeEmoji();
-
  }
 
 });
 
-/* MODAL */
+/* =====================================
+   EDIT MODAL
+===================================== */
 
 function openModal(title,value,type){
 
@@ -1854,7 +1705,8 @@ function openModal(title,value,type){
 
 function confirmModal(){
 
- const value=document.getElementById("modalText").value.replace(/^\s+|\s+$/g,"");
+ const value=document.getElementById("modalText")
+  .value.replace(/^\s+|\s+$/g,"");
 
  if(!value)return;
 
@@ -1872,12 +1724,658 @@ function confirmModal(){
 }
 
 function closeModal(){
-
  document.getElementById("modal").classList.remove("show");
+}
+
+/* =====================================
+   WEBRTC / PEERJS CALL SYSTEM
+===================================== */
+
+let peer=null;
+let currentCall=null;
+let localStream=null;
+let incomingCall=null;
+
+let callType="audio";
+let callStartTime=0;
+let callInterval=null;
+
+let microphoneEnabled=true;
+let cameraEnabled=true;
+let speakerEnabled=true;
+
+const activeCallScreen=document.getElementById("activeCall");
+const incomingScreen=document.getElementById("incomingScreen");
+
+const remoteVideo=document.getElementById("remoteVideo");
+const localVideo=document.getElementById("localVideo");
+
+const videoArea=document.getElementById("videoArea");
+
+const myPeerId=document.getElementById("myPeerId");
+const onlineStatus=document.getElementById("onlineStatus");
+
+const callSetup=document.getElementById("callSetup");
+const setupError=document.getElementById("setupError");
+
+/* =====================================
+   INITIALIZE PEER
+===================================== */
+
+function initializePeer(){
+
+ if(!window.Peer){
+
+  onlineStatus.textContent="PeerJS unavailable";
+  myPeerId.textContent="Library failed to load";
+
+  return;
+
+ }
+
+ peer=new Peer(undefined,{
+  debug:1
+ });
+
+ peer.on("open",id=>{
+
+  myPeerId.textContent=id;
+  onlineStatus.textContent="Available for calls";
+
+ });
+
+ peer.on("error",error=>{
+
+  console.error("PeerJS:",error);
+
+  onlineStatus.textContent="Connection error";
+
+  if(error.type==="peer-unavailable"){
+   showCallError("The other user is unavailable.");
+  }
+
+  if(error.type==="network"){
+   showCallError("Network connection failed.");
+  }
+
+ });
+
+ peer.on("disconnected",()=>{
+
+  onlineStatus.textContent="Reconnecting...";
+
+  if(peer&&!peer.destroyed){
+   peer.reconnect();
+  }
+
+ });
+
+ peer.on("call",call=>{
+
+  if(currentCall||incomingCall){
+
+   call.close();
+   return;
+
+  }
+
+  incomingCall=call;
+
+  const type=call.metadata?.type==="video"?"video":"audio";
+
+  incomingScreen.dataset.type=type;
+
+  document.getElementById("incomingType").textContent=
+   type==="video"?"Incoming video call":"Incoming voice call";
+
+  document.getElementById("incomingName").textContent=
+   "Incoming call";
+
+  incomingScreen.classList.add("show");
+
+ });
+
+ peer.on("close",()=>{
+  onlineStatus.textContent="Disconnected";
+ });
 
 }
 
-/* OUTSIDE CLICK */
+/* =====================================
+   CALL SETUP
+===================================== */
+
+function openCallSetup(type){
+
+ if(!peer||peer.destroyed){
+
+  alert("Connecting to calling service. Please wait.");
+  return;
+
+ }
+
+ if(currentCall||incomingCall){
+  alert("You already have an active or incoming call.");
+  return;
+ }
+
+ setupError.textContent="";
+
+ callSetup.classList.add("show");
+
+ if(type==="audio"||type==="video"){
+  document.getElementById("remotePeerId").focus();
+ }
+
+}
+
+function closeSetup(){
+ callSetup.classList.remove("show");
+}
+
+async function copyMyId(){
+
+ const id=peer?.id;
+
+ if(!id)return;
+
+ try{
+  await copyText(id);
+  alert("Your Peer ID was copied.");
+ }catch(e){
+  alert("Could not copy Peer ID.");
+ }
+
+}
+
+/* =====================================
+   GET LOCAL MEDIA
+===================================== */
+
+async function getLocalMedia(type){
+
+ if(!navigator.mediaDevices?.getUserMedia){
+
+  throw new Error("Camera and microphone require HTTPS or localhost.");
+
+ }
+
+ return await navigator.mediaDevices.getUserMedia({
+
+  audio:{
+   echoCancellation:true,
+   noiseSuppression:true,
+   autoGainControl:true
+  },
+
+  video:type==="video"?{
+   facingMode:"user",
+   width:{ideal:1280},
+   height:{ideal:720}
+  }:false
+
+ });
+
+}
+
+/* =====================================
+   OUTGOING CALL
+===================================== */
+
+async function startCall(type){
+
+ if(!peer||!peer.open){
+  setupError.textContent="Calling service is not ready.";
+  return;
+ }
+
+ if(currentCall||incomingCall){
+  setupError.textContent="A call is already in progress.";
+  return;
+ }
+
+ const remoteId=document.getElementById("remotePeerId")
+  .value.trim();
+
+ if(!remoteId){
+  setupError.textContent="Enter the other person's Peer ID.";
+  return;
+ }
+
+ if(remoteId===peer.id){
+  setupError.textContent="You cannot call yourself.";
+  return;
+ }
+
+ try{
+
+  setupError.textContent="Requesting microphone and camera permission...";
+
+  localStream=await getLocalMedia(type);
+
+  callType=type;
+
+  currentCall=peer.call(remoteId,localStream,{
+   metadata:{
+    type:type
+   }
+  });
+
+  if(!currentCall){
+   throw new Error("Could not create call.");
+  }
+
+  closeSetup();
+
+  showActiveCall(type,"Calling...");
+
+  currentCall.on("stream",stream=>{
+
+   attachRemoteStream(stream);
+
+   setCallStatus("Connected");
+
+   startCallTimer();
+
+  });
+
+  currentCall.on("close",()=>{
+   finishCall("Call ended");
+  });
+
+  currentCall.on("error",error=>{
+   console.error(error);
+   finishCall("Call failed");
+  });
+
+  currentCall.on("iceStateChanged",state=>{
+
+   if(state==="connected"||state==="completed"){
+    setCallStatus("Connected");
+   }
+
+   if(state==="failed"){
+    finishCall("Connection failed");
+   }
+
+   if(state==="disconnected"){
+    setCallStatus("Connection interrupted...");
+   }
+
+  });
+
+ }catch(error){
+
+  console.error(error);
+
+  localStream?.getTracks().forEach(t=>t.stop());
+  localStream=null;
+
+  currentCall=null;
+
+  setupError.textContent=error.message||
+   "Could not start call.";
+
+ }
+
+}
+
+/* =====================================
+   INCOMING CALL ACCEPT
+===================================== */
+
+async function acceptCall(){
+
+ if(!incomingCall)return;
+
+ const call=incomingCall;
+
+ const type=incomingScreen.dataset.type||"audio";
+
+ try{
+
+  incomingScreen.classList.remove("show");
+
+  localStream=await getLocalMedia(type);
+
+  callType=type;
+
+  currentCall=call;
+  incomingCall=null;
+
+  call.answer(localStream);
+
+  showActiveCall(type,"Connecting...");
+
+  currentCall.on("stream",stream=>{
+
+   attachRemoteStream(stream);
+
+   setCallStatus("Connected");
+
+   startCallTimer();
+
+  });
+
+  currentCall.on("close",()=>{
+   finishCall("Call ended");
+  });
+
+  currentCall.on("error",error=>{
+   console.error(error);
+   finishCall("Call failed");
+  });
+
+  currentCall.on("iceStateChanged",state=>{
+
+   if(state==="connected"||state==="completed"){
+    setCallStatus("Connected");
+   }
+
+   if(state==="failed"){
+    finishCall("Connection failed");
+   }
+
+   if(state==="disconnected"){
+    setCallStatus("Connection interrupted...");
+   }
+
+  });
+
+ }catch(error){
+
+  console.error(error);
+
+  call.close();
+
+  incomingCall=null;
+  currentCall=null;
+
+  localStream?.getTracks().forEach(t=>t.stop());
+  localStream=null;
+
+  incomingScreen.classList.remove("show");
+
+  alert("Could not accept call: "+error.message);
+
+ }
+
+}
+
+/* =====================================
+   REJECT CALL
+===================================== */
+
+function rejectCall(){
+
+ if(incomingCall){
+  incomingCall.close();
+  incomingCall=null;
+ }
+
+ incomingScreen.classList.remove("show");
+
+}
+
+/* =====================================
+   SHOW CALL UI
+===================================== */
+
+function showActiveCall(type,status){
+
+ activeCallScreen.classList.add("show");
+
+ activeCallScreen.classList.toggle("video-mode",type==="video");
+
+ videoArea.classList.toggle("show",type==="video");
+
+ document.getElementById("activeAvatar").style.display=
+  type==="video"?"none":"grid";
+
+ document.getElementById("activeName").textContent="Ahmed";
+
+ document.getElementById("activeStatus").textContent=status;
+
+ document.getElementById("callTimer").textContent="00:00";
+
+ microphoneEnabled=true;
+ cameraEnabled=true;
+ speakerEnabled=true;
+
+ document.getElementById("muteIcon").textContent="mic";
+ document.getElementById("cameraIcon").textContent="videocam";
+
+ document.getElementById("muteButton").classList.remove("active");
+ document.getElementById("cameraButton").classList.remove("active");
+
+ if(localStream){
+  localVideo.srcObject=localStream;
+ }
+
+}
+
+function setCallStatus(status){
+
+ document.getElementById("activeStatus").textContent=status;
+
+}
+
+function attachRemoteStream(stream){
+
+ if(callType==="video"){
+
+  remoteVideo.srcObject=stream;
+
+  remoteVideo.play().catch(()=>{});
+
+ }else{
+
+  let remoteAudio=document.getElementById("remoteAudio");
+
+  if(!remoteAudio){
+
+   remoteAudio=document.createElement("audio");
+
+   remoteAudio.id="remoteAudio";
+   remoteAudio.autoplay=true;
+   remoteAudio.playsInline=true;
+
+   document.body.appendChild(remoteAudio);
+
+  }
+
+  remoteAudio.srcObject=stream;
+
+  remoteAudio.play().catch(()=>{
+   setCallStatus("Tap the screen to enable audio");
+  });
+
+ }
+
+}
+
+/* =====================================
+   CALL TIMER
+===================================== */
+
+function startCallTimer(){
+
+ if(callStartTime)return;
+
+ callStartTime=Date.now();
+
+ clearInterval(callInterval);
+
+ callInterval=setInterval(()=>{
+
+  const total=Math.floor((Date.now()-callStartTime)/1000);
+
+  const minutes=Math.floor(total/60);
+  const seconds=total%60;
+
+  document.getElementById("callTimer").textContent=
+   String(minutes).padStart(2,"0")+":"+
+   String(seconds).padStart(2,"0");
+
+ },1000);
+
+}
+
+/* =====================================
+   MUTE MICROPHONE
+===================================== */
+
+function toggleMute(){
+
+ if(!localStream)return;
+
+ microphoneEnabled=!microphoneEnabled;
+
+ localStream.getAudioTracks().forEach(track=>{
+  track.enabled=microphoneEnabled;
+ });
+
+ document.getElementById("muteIcon").textContent=
+  microphoneEnabled?"mic":"mic_off";
+
+ document.getElementById("muteButton").classList.toggle(
+  "active",!microphoneEnabled
+ );
+
+}
+
+/* =====================================
+   CAMERA
+===================================== */
+
+function toggleCamera(){
+
+ if(!localStream||callType!=="video")return;
+
+ cameraEnabled=!cameraEnabled;
+
+ localStream.getVideoTracks().forEach(track=>{
+  track.enabled=cameraEnabled;
+ });
+
+ document.getElementById("cameraIcon").textContent=
+  cameraEnabled?"videocam":"videocam_off";
+
+ document.getElementById("cameraButton").classList.toggle(
+  "active",!cameraEnabled
+ );
+
+}
+
+/* =====================================
+   SPEAKER
+===================================== */
+
+function toggleSpeaker(){
+
+ speakerEnabled=!speakerEnabled;
+
+ const remoteAudio=document.getElementById("remoteAudio");
+
+ if(remoteAudio){
+  remoteAudio.muted=!speakerEnabled;
+ }
+
+ remoteVideo.muted=!speakerEnabled;
+
+}
+
+/* =====================================
+   END CALL
+===================================== */
+
+function endCall(){
+
+ if(currentCall){
+
+  const call=currentCall;
+
+  currentCall=null;
+
+  call.close();
+
+ }
+
+ finishCall("Call ended");
+
+}
+
+function finishCall(status){
+
+ clearInterval(callInterval);
+
+ callInterval=null;
+ callStartTime=0;
+
+ if(localStream){
+
+  localStream.getTracks().forEach(track=>{
+   track.stop();
+  });
+
+  localStream=null;
+
+ }
+
+ if(currentCall){
+
+  const call=currentCall;
+
+  currentCall=null;
+
+  if(call.open){
+   call.close();
+  }
+
+ }
+
+ if(incomingCall){
+
+  incomingCall.close();
+  incomingCall=null;
+
+ }
+
+ remoteVideo.srcObject=null;
+ localVideo.srcObject=null;
+
+ const remoteAudio=document.getElementById("remoteAudio");
+
+ if(remoteAudio){
+  remoteAudio.pause();
+  remoteAudio.srcObject=null;
+  remoteAudio.remove();
+ }
+
+ activeCallScreen.classList.remove("show");
+ activeCallScreen.classList.remove("video-mode");
+
+ incomingScreen.classList.remove("show");
+
+ videoArea.classList.remove("show");
+
+ document.getElementById("activeStatus").textContent=status;
+
+}
+
+/* =====================================
+   SHOW CALL ERROR
+===================================== */
+
+function showCallError(message){
+
+ setupError.textContent=message;
+
+}
+
+/* =====================================
+   OUTSIDE CLICK
+===================================== */
 
 document.addEventListener("click",e=>{
 
@@ -1893,7 +2391,9 @@ document.addEventListener("click",e=>{
 
 });
 
-/* ESCAPE */
+/* =====================================
+   ESCAPE
+===================================== */
 
 document.addEventListener("keydown",e=>{
 
@@ -1902,6 +2402,7 @@ document.addEventListener("keydown",e=>{
   closeContext();
   closeModal();
   closeEmoji();
+  closeSetup();
 
   if(isRecording){
    stopRecording();
@@ -1911,11 +2412,17 @@ document.addEventListener("keydown",e=>{
 
 });
 
-/* INITIALIZATION */
+/* =====================================
+   INITIALIZATION
+===================================== */
 
 render();
+
 autoResizeInput();
+
 updateActionButton();
+
+initializePeer();
 
 </script>
 
