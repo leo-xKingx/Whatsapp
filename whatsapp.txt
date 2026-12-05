@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Chat 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Material+Symbols+Rounded" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#efeae2;
+ font-family:Roboto,Arial,sans-serif;
+ height:100dvh;
+ display:flex;
+ justify-content:center;
+}
+
+.app{
+ width:100%;
+ max-width:550px;
+ height:100dvh;
+ background:#efeae2;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ position:relative;
+}
+
+/* HEADER */
+
+.header{
+ height:65px;
+ flex-shrink:0;
+ background:#075e54;
+ color:white;
+ display:flex;
+ align-items:center;
+ padding:10px 15px;
+ gap:12px;
+}
+
+.avatar{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ background:#d9eee8;
+ color:#075e54;
+ display:grid;
+ place-items:center;
+ font-size:22px;
+}
+
+.info{flex:1}
+
+.info strong{
+ display:block;
+ font-size:16px;
+}
+
+.info small{opacity:.8}
+
+.header .material-symbols-rounded{
+ font-size:25px;
+ cursor:pointer;
+}
+
+/* PINNED BAR */
+
+.pinbar{
+ display:none;
+ background:#fff;
+ padding:10px 13px;
+ font-size:13px;
+ border-bottom:1px solid #ddd;
+ cursor:pointer;
+ align-items:center;
+ gap:10px;
+}
+
+.pinbar.show{display:flex}
+
+.pinbar:active{background:#f0f2f5}
+
+.pin-icon{
+ color:#008f75;
+ font-size:22px;
+}
+
+.pin-content{flex:1;min-width:0}
+
+.pin-title{
+ color:#008f75;
+ font-weight:600;
+ font-size:12px;
+ margin-bottom:3px;
+}
+
+.pin-text{
+ color:#303b40;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+
+.pin-arrow{
+ color:#8696a0;
+ font-size:20px;
+}
+
+/* CHAT */
+
+.chat{
+ flex:1;
+ min-height:0;
+ overflow-y:auto;
+ padding:15px 10px;
+ background-color:#efeae2;
+ background-image:radial-gradient(#d8d0c5 .6px,transparent .6px);
+ background-size:15px 15px;
+ scroll-behavior:smooth;
+}
+
+/* MESSAGES */
+
+.message{
+ position:relative;
+ width:max-content;
+ max-width:85%;
+ padding:9px 10px 6px;
+ margin:5px 0 9px;
+ border-radius:9px;
+ background:white;
+ box-shadow:0 1px 1px #0001;
+ user-select:none;
+ overflow-wrap:anywhere;
+ white-space:pre-wrap;
+ scroll-margin:100px;
+}
+
+.message.me{
+ margin-right:auto;
+ background:#d9fdd3;
+}
+
+.message.selected{
+ outline:2px solid #008f75;
+}
+
+.message.flash{
+ animation:flashMessage 1.3s ease;
+}
+
+@keyframes flashMessage{
+ 0%,100%{box-shadow:0 1px 1px #0001}
+ 30%,70%{box-shadow:0 0 0 3px #00a884,0 2px 12px #0002}
+}
+
+.message .time{
+ font-size:10px;
+ color:#667781;
+ text-align:right;
+ margin-top:5px;
+}
+
+.message .star{
+ color:#e5a000;
+ font-size:15px;
+ vertical-align:middle;
+}
+
+.message .pin-indicator{
+ color:#667781;
+ font-size:14px;
+ vertical-align:middle;
+ margin-left:3px;
+}
+
+.message .reply-preview{
+ border-left:3px solid #00a884;
+ background:#0000000b;
+ padding:6px;
+ border-radius:4px;
+ margin-bottom:6px;
+ font-size:12px;
+ color:#667781;
+}
+
+/* AUDIO MESSAGE */
+
+.message:has(.audio-message){
+ width:min(440px,85%);
+}
+
+.audio-message{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ width:100%;
+ min-width:0;
+ max-width:none;
+}
+
+.audio-message audio{
+ flex:1;
+ min-width:0;
+ width:100%;
+ height:42px;
+}
+
+.audio-icon{
+ color:#008f75;
+ font-size:25px;
+}
+
+/* TYPING */
+
+.typing-message{
+ display:flex;
+ align-items:center;
+ gap:5px;
+ width:fit-content;
+ min-width:58px;
+ padding:10px 12px;
+ margin:5px 0 9px;
+ background:white;
+ border-radius:10px;
+ box-shadow:0 1px 1px #0001;
+}
+
+.typing-dot{
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:#8696a0;
+ animation:typingAnimation 1.1s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2){animation-delay:.15s}
+.typing-dot:nth-child(3){animation-delay:.3s}
+
+@keyframes typingAnimation{
+ 0%,60%,100%{
+  transform:translateY(0);
+  opacity:.45;
+ }
+ 30%{
+  transform:translateY(-5px);
+  opacity:1;
+ }
+}
+
+/* INPUT */
+
+.inputbar{
+ flex-shrink:0;
+ background:#f0f2f5;
+ padding:8px 9px;
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+
+.composer{
+ flex:1;
+ min-width:0;
+ min-height:46px;
+ background:white;
+ border-radius:25px;
+ display:flex;
+ align-items:center;
+ padding:5px 10px;
+ gap:7px;
+ transition:border-radius .15s ease;
+}
+
+.composer textarea{
+ flex:1;
+ min-width:0;
+ min-height:36px;
+ max-height:120px;
+ height:36px;
+ resize:none;
+ overflow-y:hidden;
+ border:0;
+ outline:0;
+ background:transparent;
+ font-family:inherit;
+ font-size:15px;
+ line-height:21px;
+ color:#303b40;
+ padding:7px 3px;
+}
+
+.composer textarea::placeholder{color:#8696a0}
+.composer textarea::-webkit-scrollbar{width:4px}
+.composer textarea::-webkit-scrollbar-thumb{background:#c7cdd1;border-radius:5px}
+
+.recording-status{
+ display:none;
+ flex:1;
+ min-width:0;
+ align-items:center;
+ gap:9px;
+ color:#d32f2f;
+ font-size:14px;
+ font-weight:500;
+ font-variant-numeric:tabular-nums;
+}
+
+.recording-status.show{display:flex}
+
+.recording-dot{
+ width:9px;
+ height:9px;
+ flex-shrink:0;
+ border-radius:50%;
+ background:#e53935;
+ animation:recordDot 1s infinite ease-in-out;
+}
+
+@keyframes recordDot{
+ 0%,100%{opacity:1;transform:scale(1)}
+ 50%{opacity:.35;transform:scale(.8)}
+}
+
+/* MIC / SEND BUTTON */
+
+.action-button{
+ border:0;
+ background:#008f75;
+ color:white;
+ width:46px;
+ height:46px;
+ flex-shrink:0;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ cursor:pointer;
+ transition:transform .12s,background .15s;
+}
+
+.action-button:active{transform:scale(.94)}
+
+.action-button .material-symbols-rounded{
+ font-size:23px;
+}
+
+.action-button.recording{
+ background:#d32f2f;
+ animation:recordPulse 1.2s infinite;
+}
+
+@keyframes recordPulse{
+ 0%,100%{box-shadow:0 0 0 0 #d32f2f44}
+ 50%{box-shadow:0 0 0 7px #d32f2f00}
+}
+
+/* EMOJI PANEL */
+
+.emoji-panel{
+ display:none;
+ position:absolute;
+ bottom:65px;
+ left:10px;
+ width:min(320px,calc(100% - 20px));
+ max-height:250px;
+ overflow-y:auto;
+ background:white;
+ border-radius:14px;
+ box-shadow:0 5px 25px #0003;
+ padding:12px;
+ z-index:15;
+}
+
+.emoji-panel.show{
+ display:block;
+ animation:menuOpen .15s ease;
+}
+
+.emoji-title{
+ font-size:12px;
+ color:#667781;
+ font-weight:600;
+ margin-bottom:10px;
+}
+
+.emoji-grid{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:5px;
+}
+
+.emoji-item{
+ border:0;
+ background:transparent;
+ border-radius:8px;
+ min-width:0;
+ height:38px;
+ font-size:23px;
+ cursor:pointer;
+ display:grid;
+ place-items:center;
+ padding:0;
+}
+
+.emoji-item:hover{background:#f0f2f5}
+.emoji-item:active{background:#e3e8eb;transform:scale(.93)}
+
+/* CONTEXT MENU */
+
+.context{
+ display:none;
+ position:fixed;
+ z-index:20;
+ background:#fff;
+ width:215px;
+ padding:0;
+ border:1px solid #b8c1c6;
+ border-radius:12px;
+ box-shadow:0 5px 25px #0003;
+ overflow:hidden;
+ animation:menuOpen .13s ease;
+}
+
+.context.show{display:block}
+
+@keyframes menuOpen{
+ from{opacity:0;transform:scale(.95)}
+ to{opacity:1;transform:scale(1)}
+}
+
+/* FULL BUTTON HOVER */
+
+.context button{
+ display:flex;
+ align-items:center;
+ width:100%;
+ min-height:44px;
+ border:0;
+ border-radius:0;
+ background:white;
+ padding:10px 13px;
+ gap:13px;
+ font-family:inherit;
+ font-size:14px;
+ text-align:left;
+ cursor:pointer;
+ color:#303b40;
+ transition:background .12s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+
+.context button:hover{background:#f0f2f5}
+.context button:active{background:#e4e9ec}
+
+.context button:focus-visible{
+ outline:2px solid #008f75;
+ outline-offset:-2px;
+}
+
+.context .material-symbols-rounded{
+ font-size:20px;
+ flex-shrink:0;
+}
+
+.context button.danger{color:#d32f2f}
+.context button.danger .material-symbols-rounded{color:#d32f2f}
+
+/* FULL WIDTH SEPARATORS */
+
+.context .separator{
+ display:block;
+ width:100%;
+ height:1px;
+ min-height:1px;
+ margin:0;
+ padding:0;
+ border:0;
+ background:#dfe4e7;
+}
+
+/* MODAL */
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:#0006;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.modal.show{display:flex}
+
+.dialog{
+ background:white;
+ width:100%;
+ max-width:350px;
+ padding:20px;
+ border-radius:15px;
+}
+
+.dialog h3{margin-top:0}
+
+.dialog textarea{
+ width:100%;
+ height:100px;
+ resize:none;
+ padding:10px;
+ border:1px solid #ccc;
+ border-radius:8px;
+ font:inherit;
+}
+
+.dialog button{
+ padding:10px 18px;
+ border:0;
+ border-radius:8px;
+ background:#008f75;
+ color:white;
+ margin-top:12px;
+ cursor:pointer;
+}
+
+.cancel{
+ background:#eee!important;
+ color:#333!important;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+
+ <div class="avatar">👤</div>
+
+ <div class="info">
+  <strong>Ahmed</strong>
+  <small id="onlineStatus">Online</small>
+ </div>
+
+ <span class="material-symbols-rounded">videocam</span>
+ <span class="material-symbols-rounded">call</span>
+ <span class="material-symbols-rounded">more_vert</span>
+
+</header>
+
+<!-- PINNED BAR -->
+
+<div class="pinbar" id="pinbar">
+
+ <span class="material-symbols-rounded pin-icon">push_pin</span>
+
+ <div class="pin-content">
+  <div class="pin-title">Pinned message</div>
+  <div class="pin-text" id="pinText"></div>
+ </div>
+
+ <span class="material-symbols-rounded pin-arrow">keyboard_arrow_down</span>
+
+</div>
+
+<!-- CHAT -->
+
+<main class="chat" id="chat"></main>
+
+<!-- EMOJI PANEL -->
+
+<div class="emoji-panel" id="emojiPanel">
+
+ <div class="emoji-title">EMOJIS</div>
+
+ <div class="emoji-grid" id="emojiGrid"></div>
+
+</div>
+
+<!-- INPUT -->
+
+<footer class="inputbar">
+
+ <div class="composer">
+
+  <button class="emoji-button" id="emojiButton" type="button">
+   <span class="material-symbols-rounded">sentiment_satisfied</span>
+  </button>
+
+  <textarea
+   id="messageInput"
+   placeholder="Type a message..."
+   rows="1"
+   autocomplete="off"
+  ></textarea>
+
+  <div class="recording-status" id="recordingStatus" aria-live="off">
+   <span class="recording-dot"></span>
+   <span id="recordingTimer">0:00</span>
+  </div>
+
+ </div>
+
+ <button class="action-button" id="actionButton" type="button">
+  <span class="material-symbols-rounded" id="actionIcon">mic</span>
+ </button>
+
+</footer>
+
+</div>
+
+<!-- CONTEXT MENU -->
+
+<div class="context" id="context">
+
+ <button onclick="starMessage()">
+  <span class="material-symbols-rounded">star</span>
+  <span id="starLabel">Star</span>
+ </button>
+
+ <button onclick="pinMessage()">
+  <span class="material-symbols-rounded">push_pin</span>
+  <span id="pinLabel">Pin</span>
+ </button>
+
+ <div class="separator"></div>
+
+ <button onclick="editMessage()">
+  <span class="material-symbols-rounded">edit</span>
+  <span>Edit</span>
+ </button>
+
+ <button onclick="copyMessage()">
+  <span class="material-symbols-rounded">content_copy</span>
+  <span>Copy</span>
+ </button>
+
+ <button onclick="cutMessage()">
+  <span class="material-symbols-rounded">content_cut</span>
+  <span>Cut</span>
+ </button>
+
+ <div class="separator"></div>
+
+ <button onclick="deleteMessage()" class="danger">
+  <span class="material-symbols-rounded">delete</span>
+  <span>Delete</span>
+ </button>
+
+ <div class="separator"></div>
+
+ <button onclick="replyMessage()">
+  <span class="material-symbols-rounded">reply</span>
+  <span>Reply</span>
+ </button>
+
+</div>
+
+<!-- EDIT MODAL -->
+
+<div class="modal" id="modal">
+
+ <div class="dialog">
+
+  <h3 id="modalTitle">Edit message</h3>
+
+  <textarea id="modalText"></textarea>
+
+  <button onclick="confirmModal()">Save</button>
+
+  <button class="cancel" onclick="closeModal()">Cancel</button>
+
+ </div>
+
+</div>
+
+<script>
+
+/* ELEMENTS */
+
+const chat=document.getElementById("chat");
+const context=document.getElementById("context");
+const input=document.getElementById("messageInput");
+const pinbar=document.getElementById("pinbar");
+const pinText=document.getElementById("pinText");
+
+const emojiButton=document.getElementById("emojiButton");
+const emojiPanel=document.getElementById("emojiPanel");
+const emojiGrid=document.getElementById("emojiGrid");
+
+const actionButton=document.getElementById("actionButton");
+const actionIcon=document.getElementById("actionIcon");
+const recordingStatus=document.getElementById("recordingStatus");
+const recordingTimer=document.getElementById("recordingTimer");
+
+/* STORAGE */
+
+const STORAGE_KEY="wa_messages";
+
+let messages=[];
+
+try{
+ messages=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+ if(!Array.isArray(messages))messages=[];
+}catch(e){
+ messages=[];
+}
+
+/* STATE */
+
+let selected=null;
+let action=null;
+let replyTo=null;
+let pressTimer=null;
+let longPressed=false;
+
+/* AUDIO RECORDING STATE */
+
+let mediaRecorder=null;
+let audioStream=null;
+let audioChunks=[];
+let isRecording=false;
+let recordingStartedAt=0;
+let recordingInterval=null;
+
+/* AUTO REPLY */
+
+let autoReplyQueue=[];
+let typingActive=false;
+let typingElement=null;
+
+/* SAVE */
+
+function save(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(messages));
+ }catch(e){
+  alert("Storage is full. This message could not be saved.");
+ }
+ render();
+}
+
+/* FIND MESSAGE */
+
+function findMessage(id){
+ return messages.find(m=>m.id===id);
+}
+
+/* MESSAGE LABEL */
+
+function getMessageLabel(m){
+ return m.type==="audio"?"🎤 Voice message":m.text;
+}
+
+/* RENDER */
+
+function render(){
+
+ chat.innerHTML="";
+
+ messages.forEach(m=>{
+
+  const div=document.createElement("div");
+
+  div.className="message "+(m.me?"me":"");
+  div.dataset.id=m.id;
+
+  if(m.reply){
+   const r=document.createElement("div");
+   r.className="reply-preview";
+   r.textContent="↪ "+m.reply;
+   div.appendChild(r);
+  }
+
+  if(m.type==="audio"){
+
+   const audioBox=document.createElement("div");
+   audioBox.className="audio-message";
+
+   const icon=document.createElement("span");
+   icon.className="material-symbols-rounded audio-icon";
+   icon.textContent="graphic_eq";
+
+   const player=document.createElement("audio");
+   player.controls=true;
+   player.preload="metadata";
+   player.src=m.audio;
+
+   audioBox.appendChild(icon);
+   audioBox.appendChild(player);
+
+   div.appendChild(audioBox);
+
+  }else{
+
+   const content=document.createElement("span");
+   content.textContent=m.text;
+   div.appendChild(content);
+
+  }
+
+  /* STAR */
+
+  if(m.star){
+   const star=document.createElement("span");
+   star.className="star material-symbols-rounded";
+   star.textContent="star";
+   div.appendChild(star);
+  }
+
+  /* PIN */
+
+  if(m.pinned){
+   const pin=document.createElement("span");
+   pin.className="pin-indicator material-symbols-rounded";
+   pin.textContent="push_pin";
+   div.appendChild(pin);
+  }
+
+  /* TIME */
+
+  const time=document.createElement("div");
+  time.className="time";
+  time.textContent=m.time+(m.edited?" · edited":"");
+  div.appendChild(time);
+
+  /* RIGHT CLICK */
+
+  div.addEventListener("contextmenu",e=>{
+   e.preventDefault();
+   selectMessage(m.id,e.clientX,e.clientY);
+  });
+
+  /* LONG PRESS */
+
+  div.addEventListener("touchstart",e=>{
+
+   longPressed=false;
+
+   const touch=e.touches[0];
+   const x=touch.clientX;
+   const y=touch.clientY;
+
+   clearTimeout(pressTimer);
+
+   pressTimer=setTimeout(()=>{
+    longPressed=true;
+    selectMessage(m.id,x,y);
+   },500);
+
+  },{passive:true});
+
+  ["touchend","touchmove","touchcancel"].forEach(ev=>{
+   div.addEventListener(ev,()=>{
+    clearTimeout(pressTimer);
+   });
+  });
+
+  div.addEventListener("click",()=>{
+   if(longPressed){
+    longPressed=false;
+    return;
+   }
+  });
+
+  chat.appendChild(div);
+
+ });
+
+ renderPinned();
+
+}
+
+/* PINNED BAR */
+
+function renderPinned(){
+
+ const pinned=messages.find(m=>m.pinned);
+
+ pinbar.classList.toggle("show",!!pinned);
+
+ pinText.textContent=pinned?getMessageLabel(pinned):"";
+
+}
+
+/* GO TO PINNED */
+
+pinbar.addEventListener("click",()=>{
+
+ const pinned=messages.find(m=>m.pinned);
+ if(!pinned)return;
+
+ const element=chat.querySelector('[data-id="'+pinned.id+'"]');
+ if(!element)return;
+
+ closeContext();
+
+ element.scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+
+ element.classList.remove("flash");
+ void element.offsetWidth;
+ element.classList.add("flash");
+
+ setTimeout(()=>{
+  element.classList.remove("flash");
+ },1400);
+
+});
+
+/* SELECT MESSAGE */
+
+function selectMessage(id,x,y){
+
+ selected=findMessage(id);
+ if(!selected)return;
+
+ document.querySelectorAll(".message").forEach(el=>{
+  el.classList.remove("selected");
+ });
+
+ const element=chat.querySelector('[data-id="'+id+'"]');
+ if(element)element.classList.add("selected");
+
+ updateMenuLabels();
+
+ context.classList.add("show");
+
+ const width=215;
+ const height=context.getBoundingClientRect().height;
+
+ let left=Math.max(8,Math.min(x,innerWidth-width-8));
+ let top=Math.max(8,Math.min(y,innerHeight-height-8));
+
+ context.style.left=left+"px";
+ context.style.top=top+"px";
+
+}
+
+/* MENU LABELS */
+
+function updateMenuLabels(){
+
+ if(!selected)return;
+
+ document.getElementById("starLabel").textContent=
+  selected.star?"Unstar":"Star";
+
+ document.getElementById("pinLabel").textContent=
+  selected.pinned?"Unpin":"Pin";
+
+}
+
+/* CLOSE MENU */
+
+function closeContext(){
+
+ context.classList.remove("show");
+
+ document.querySelectorAll(".message").forEach(el=>{
+  el.classList.remove("selected");
+ });
+
+}
+
+/* STAR */
+
+function starMessage(){
+
+ if(!selected)return;
+
+ selected.star=!selected.star;
+
+ save();
+ closeContext();
+
+}
+
+/* PIN */
+
+function pinMessage(){
+
+ if(!selected)return;
+
+ const wasPinned=!!selected.pinned;
+
+ messages.forEach(m=>{
+  m.pinned=false;
+ });
+
+ selected.pinned=!wasPinned;
+
+ save();
+ closeContext();
+
+}
+
+/* COPY */
+
+async function copyText(text){
+
+ if(navigator.clipboard&&window.isSecureContext){
+  await navigator.clipboard.writeText(text);
+  return;
+ }
+
+ const temp=document.createElement("textarea");
+ temp.value=text;
+ temp.style.position="fixed";
+ temp.style.opacity="0";
+
+ document.body.appendChild(temp);
+ temp.select();
+
+ const success=document.execCommand("copy");
+ temp.remove();
+
+ if(!success)throw new Error("Copy failed");
+
+}
+
+async function copyMessage(){
+
+ if(!selected)return;
+
+ if(selected.type==="audio"){
+  alert("Copy is not available for audio messages.");
+  closeContext();
+  return;
+ }
+
+ try{
+  await copyText(selected.text);
+  alert("Message copied");
+ }catch(e){
+  alert("Could not copy message");
+ }
+
+ closeContext();
+
+}
+
+/* CUT */
+
+async function cutMessage(){
+
+ if(!selected)return;
+
+ if(!selected.me){
+  alert("You cannot cut another person's message.");
+  closeContext();
+  return;
+ }
+
+ if(selected.type==="audio"){
+  alert("Cut is not available for audio messages.");
+  closeContext();
+  return;
+ }
+
+ try{
+
+  await copyText(selected.text);
+
+  messages=messages.filter(m=>m.id!==selected.id);
+  selected=null;
+
+  save();
+  alert("Message cut");
+
+ }catch(e){
+  alert("Could not copy message");
+ }
+
+ closeContext();
+
+}
+
+/* DELETE */
+
+function deleteMessage(){
+
+ if(!selected)return;
+
+ if(!confirm("Delete this message?"))return;
+
+ messages=messages.filter(m=>m.id!==selected.id);
+
+ selected=null;
+
+ save();
+ closeContext();
+
+}
+
+/* EDIT */
+
+function editMessage(){
+
+ if(!selected)return;
+
+ if(!selected.me){
+  alert("You cannot edit another person's message.");
+  closeContext();
+  return;
+ }
+
+ if(selected.type==="audio"){
+  alert("Audio messages cannot be edited.");
+  closeContext();
+  return;
+ }
+
+ openModal("Edit message",selected.text,"edit");
+ closeContext();
+
+}
+
+/* REPLY */
+
+function replyMessage(){
+
+ if(!selected)return;
+
+ replyTo=getMessageLabel(selected);
+
+ input.placeholder="Reply to: "+replyTo;
+ input.focus();
+
+ closeContext();
+
+}
+
+/* CREATE MESSAGE */
+
+function createMessage(text,me=true,reply=null){
+
+ return{
+  id:Date.now()+Math.random(),
+  text,
+  me,
+  time:new Date().toLocaleTimeString("en-US",{
+   hour:"2-digit",
+   minute:"2-digit"
+  }),
+  star:false,
+  pinned:false,
+  reply,
+  edited:false
+ };
+
+}
+
+/* CREATE AUDIO MESSAGE */
+
+function createAudioMessage(dataURL){
+
+ return{
+  id:Date.now()+Math.random(),
+  type:"audio",
+  audio:dataURL,
+  me:true,
+  text:"",
+  time:new Date().toLocaleTimeString("en-US",{
+   hour:"2-digit",
+   minute:"2-digit"
+  }),
+  star:false,
+  pinned:false,
+  reply:null,
+  edited:false
+ };
+
+}
+
+/* SEND TEXT */
+
+function sendMessage(){
+
+ /* Preserve line breaks; trim only the message edges */
+
+ const text=input.value.replace(/^\s+|\s+$/g,"");
+ if(!text)return;
+
+ messages.push(createMessage(text,true,replyTo));
+
+ input.value="";
+ autoResizeInput();
+ replyTo=null;
+ input.placeholder="Type a message...";
+
+ updateActionButton();
+ closeEmoji();
+
+ save();
+
+ chat.scrollTop=chat.scrollHeight;
+
+ autoReplyQueue.push("Ok 👍");
+ processAutoReplies();
+
+}
+
+/* TYPING ANIMATION */
+
+function showTyping(){
+
+ const typing=document.createElement("div");
+ typing.className="typing-message";
+
+ typing.innerHTML=`
+  <span class="typing-dot"></span>
+  <span class="typing-dot"></span>
+  <span class="typing-dot"></span>
+ `;
+
+ chat.appendChild(typing);
+ chat.scrollTop=chat.scrollHeight;
+
+ return typing;
+
+}
+
+/* AUTO REPLY */
+
+function processAutoReplies(){
+
+ if(typingActive)return;
+ if(autoReplyQueue.length===0)return;
+
+ typingActive=true;
+ typingElement=showTyping();
+
+ setTimeout(()=>{
+
+  if(typingElement){
+   typingElement.remove();
+   typingElement=null;
+  }
+
+  const response=autoReplyQueue.shift();
+
+  messages.push(createMessage(response,false));
+
+  save();
+
+  chat.scrollTop=chat.scrollHeight;
+
+  typingActive=false;
+  processAutoReplies();
+
+ },1200);
+
+}
+
+/* UPDATE MIC / SEND */
+
+function updateActionButton(){
+
+ if(isRecording){
+  actionIcon.textContent="stop";
+  actionButton.classList.add("recording");
+  actionButton.title="Stop recording";
+  input.style.display="none";
+  recordingStatus.classList.add("show");
+  return;
+ }
+
+ actionButton.classList.remove("recording");
+ input.style.display="block";
+ recordingStatus.classList.remove("show");
+
+ if(input.value.trim().length>0){
+  actionIcon.textContent="send";
+  actionButton.title="Send message";
+ }else{
+  actionIcon.textContent="mic";
+  actionButton.title="Record voice message";
+ }
+
+}
+
+/* REAL AUDIO RECORDING */
+
+/* Choose a supported audio format */
+
+function getAudioMimeType(){
+
+ const formats=[
+  "audio/webm;codecs=opus",
+  "audio/webm",
+  "audio/mp4",
+  "audio/ogg;codecs=opus"
+ ];
+
+ for(const format of formats){
+
+  if(MediaRecorder.isTypeSupported(format)){
+   return format;
+  }
+
+ }
+
+ return "";
+
+}
+
+/* RECORDING TIMER: 0:00 */
+
+function formatRecordingTime(milliseconds){
+
+ const totalSeconds=Math.floor(milliseconds/1000);
+ const minutes=Math.floor(totalSeconds/60);
+ const seconds=totalSeconds%60;
+
+ return String(minutes)+":"+String(seconds).padStart(2,"0");
+
+}
+
+function updateRecordingTimer(){
+
+ if(!recordingStartedAt)return;
+
+ recordingTimer.textContent=
+  formatRecordingTime(Date.now()-recordingStartedAt);
+
+}
+
+function startRecordingTimer(){
+
+ recordingStartedAt=Date.now();
+ recordingTimer.textContent="0:00";
+
+ clearInterval(recordingInterval);
+
+ recordingInterval=setInterval(updateRecordingTimer,250);
+
+}
+
+function stopRecordingTimer(){
+
+ clearInterval(recordingInterval);
+ recordingInterval=null;
+ recordingStartedAt=0;
+
+}
+
+/* START RECORDING */
+
+async function startRecording(){
+
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+
+  alert("Audio recording is not supported by this browser.");
+  return;
+
+ }
+
+ try{
+
+  audioStream=await navigator.mediaDevices.getUserMedia({
+   audio:{
+    echoCancellation:true,
+    noiseSuppression:true,
+    autoGainControl:true
+   }
+  });
+
+  const mimeType=getAudioMimeType();
+
+  mediaRecorder=mimeType
+   ?new MediaRecorder(audioStream,{mimeType})
+   :new MediaRecorder(audioStream);
+
+  audioChunks=[];
+
+  mediaRecorder.ondataavailable=e=>{
+
+   if(e.data&&e.data.size>0){
+    audioChunks.push(e.data);
+   }
+
+  };
+
+  mediaRecorder.onstop=async()=>{
+
+   const blob=new Blob(audioChunks,{
+    type:mediaRecorder.mimeType||"audio/webm"
+   });
+
+   /* Release microphone */
+
+   if(audioStream){
+
+    audioStream.getTracks().forEach(track=>{
+     track.stop();
+    });
+
+    audioStream=null;
+
+   }
+
+   /* Convert recording to persistent data */
+
+   try{
+
+    const dataURL=await new Promise((resolve,reject)=>{
+
+     const reader=new FileReader();
+
+     reader.onload=()=>resolve(reader.result);
+     reader.onerror=()=>reject(reader.error);
+
+     reader.readAsDataURL(blob);
+
+    });
+
+    if(blob.size>0){
+
+     messages.push(createAudioMessage(dataURL));
+
+     save();
+
+     chat.scrollTop=chat.scrollHeight;
+
+    }
+
+   }catch(error){
+
+    alert("Could not save the audio recording.");
+
+   }
+
+   audioChunks=[];
+   mediaRecorder=null;
+
+   isRecording=false;
+   stopRecordingTimer();
+
+   updateActionButton();
+
+  };
+
+  mediaRecorder.onerror=()=>{
+
+   stopRecording();
+
+   alert("An error occurred during audio recording.");
+
+  };
+
+  mediaRecorder.start();
+
+  isRecording=true;
+  startRecordingTimer();
+  updateActionButton();
+
+ }catch(error){
+
+  isRecording=false;
+  stopRecordingTimer();
+
+  updateActionButton();
+
+  if(error.name==="NotAllowedError"){
+   alert("Microphone permission was denied. Please allow microphone access.");
+  }else if(error.name==="NotFoundError"){
+   alert("No microphone was found.");
+  }else{
+   alert("Could not start microphone recording.");
+  }
+
+ }
+
+}
+
+/* STOP RECORDING */
+
+function stopRecording(){
+
+ if(mediaRecorder&&mediaRecorder.state==="recording"){
+
+  mediaRecorder.stop();
+
+ }
+
+ isRecording=false;
+ stopRecordingTimer();
+ updateActionButton();
+
+}
+
+/* ACTION BUTTON */
+
+actionButton.addEventListener("click",()=>{
+
+ if(isRecording){
+
+  stopRecording();
+  return;
+
+ }
+
+ if(input.value.trim()){
+
+  sendMessage();
+
+ }else{
+
+  startRecording();
+
+ }
+
+});
+
+/* MULTILINE INPUT + AUTO HEIGHT */
+
+function autoResizeInput(){
+
+ input.style.height="36px";
+
+ input.style.height=Math.min(input.scrollHeight,120)+"px";
+
+ input.style.overflowY=
+  input.scrollHeight>120?"auto":"hidden";
+
+}
+
+input.addEventListener("input",()=>{
+
+ autoResizeInput();
+ updateActionButton();
+
+});
+
+/* Enter creates a new line. Ctrl+Enter sends. */
+
+input.addEventListener("keydown",e=>{
+
+ if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){
+
+  e.preventDefault();
+  sendMessage();
+
+ }
+
+});
+
+/* EMOJIS */
+
+const emojis=[
+ "😀","😃","😄","😁","😆","😅","😂",
+ "🤣","😊","😇","🙂","🙃","😉","😍",
+ "🥰","😘","😗","😙","😚","😋","😛",
+ "😜","🤪","😎","🤩","🥳","😭","😢",
+ "😡","🤔","🤗","🤭","🤫","😴","🥱",
+ "❤️","🧡","💛","💚","💙","💜","🖤",
+ "🤍","💔","❣️","💕","💞","💓","💗",
+ "👍","👎","👏","🙌","🤝","🙏","💪",
+ "👋","✋","👌","✌️","🤞","🤟","🤘",
+ "🔥","✨","⭐","🌟","💯","🎉","🎊",
+ "🌹","🌷","🌸","🌺","🌻","🍀","🌈",
+ "☀️","🌙","⚡","☁️","☔","❄️","🌊"
+];
+
+emojis.forEach(emoji=>{
+
+ const button=document.createElement("button");
+
+ button.className="emoji-item";
+ button.type="button";
+ button.textContent=emoji;
+
+ button.addEventListener("click",()=>{
+  insertEmoji(emoji);
+ });
+
+ emojiGrid.appendChild(button);
+
+});
+
+/* INSERT EMOJI */
+
+function insertEmoji(emoji){
+
+ const start=input.selectionStart;
+ const end=input.selectionEnd;
+
+ const before=input.value.slice(0,start);
+ const after=input.value.slice(end);
+
+ input.value=before+emoji+after;
+
+ const position=start+emoji.length;
+
+ input.focus();
+ input.setSelectionRange(position,position);
+
+ autoResizeInput();
+ updateActionButton();
+
+}
+
+/* EMOJI PANEL */
+
+emojiButton.addEventListener("click",()=>{
+
+ emojiPanel.classList.toggle("show");
+
+});
+
+function closeEmoji(){
+
+ emojiPanel.classList.remove("show");
+
+}
+
+document.addEventListener("click",e=>{
+
+ if(
+  !emojiPanel.contains(e.target)&&
+  !emojiButton.contains(e.target)
+ ){
+
+  closeEmoji();
+
+ }
+
+});
+
+/* MODAL */
+
+function openModal(title,value,type){
+
+ action=type;
+
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalText").value=value;
+
+ document.getElementById("modal").classList.add("show");
+
+}
+
+function confirmModal(){
+
+ /* Preserve line breaks while editing too */
+
+ const value=document.getElementById("modalText").value.replace(/^\s+|\s+$/g,"");
+
+ if(!value)return;
+
+ if(action==="edit"&&selected){
+
+  selected.text=value;
+  selected.edited=true;
+
+  save();
+
+ }
+
+ closeModal();
+
+}
+
+function closeModal(){
+
+ document.getElementById("modal").classList.remove("show");
+
+}
+
+/* OUTSIDE CLICK */
+
+document.addEventListener("click",e=>{
+
+ if(
+  context.classList.contains("show")&&
+  !context.contains(e.target)&&
+  !e.target.closest(".message")
+ ){
+
+  closeContext();
+
+ }
+
+});
+
+/* ESCAPE */
+
+document.addEventListener("keydown",e=>{
+
+ if(e.key==="Escape"){
+
+  closeContext();
+  closeModal();
+  closeEmoji();
+
+  if(isRecording){
+   stopRecording();
+  }
+
+ }
+
+});
+
+/* INITIALIZATION */
+
+render();
+autoResizeInput();
+updateActionButton();
+
+</script>
+
+</body>
+</html>
